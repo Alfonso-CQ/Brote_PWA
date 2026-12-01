@@ -1,0 +1,27 @@
+
+:root { --verde:#173d2a; --acento:#4f8a3c; --crema:#fbf7ee; --borde:#d9d4c7; --naranja:#f3a845; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--crema); color: #222; line-height: 1.5; }
+header { background: var(--verde); color: #fff; padding: 1rem 1.2rem; }
+header h1 { margin: 0; } header p { margin: .2rem 0 .8rem; }
+main { max-width: 860px; margin: 0 auto; padding: 1rem; }
+section { background: #fff; border: 1px solid var(--borde); border-radius: 14px; padding: 1rem 1.2rem; margin: 1rem 0; }
+h2 { margin-top: 0; color: var(--verde); } h3 { color: var(--verde); }
+.estado { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.chip { background: rgba(255,255,255,.15); padding: .2rem .7rem; border-radius: 99px; font-size: .85rem; }
+.chip.mal { background: #a33; }
+.fila { display: flex; flex-wrap: wrap; gap: .7rem; align-items: end; margin: .6rem 0; }
+label { display: grid; gap: .2rem; font-size: .9rem; }
+input, select { padding: .55rem .7rem; border: 1px solid var(--borde); border-radius: 10px; font: inherit; }
+.btn { background: var(--naranja); color: #222; border: 0; border-radius: 99px; padding: .6rem 1.1rem; font: inherit; font-weight: 700; cursor: pointer; }
+.btn-claro { background: #e8f0e4; } .btn-chico { padding: .25rem .7rem; font-size: .8rem; }
+.bitacora { padding-left: 1.2rem; font-size: .9rem; } .bitacora li { margin: .3rem 0; }
+.cache { border: 1px solid var(--borde); border-radius: 12px; padding: .6rem .8rem; margin: .6rem 0; }
+.cache h4 { margin: 0 0 .4rem; display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+.cache ul { list-style: none; margin: 0; padding: 0; font-size: .85rem; }
+.cache li { display: flex; justify-content: space-between; gap: .5rem; padding: .2rem 0; border-top: 1px dashed var(--borde); word-break: break-all; }
+.detalle { background: #f2f4f0; padding: .8rem; border-radius: 10px; overflow: auto; max-height: 220px; white-space: pre-wrap; }
+#msg.error { color: #a33; font-weight: 600; } #msg.ok { color: var(--acento); font-weight: 600; }
+code { background: #f2f4f0; padding: 0 .3rem; border-radius: 4px; }
+
+.volver { color: #fff; font-weight: 700; margin-left: .5rem; }

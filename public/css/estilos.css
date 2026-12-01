@@ -1,0 +1,732 @@
+/* ==========================================================================
+   Brote – Hoja de estilos
+   Índice:
+     1. Variables (colores, medidas)
+     2. Base y tipografía
+     3. Estructura general
+     4. Encabezado y menú
+     5. Portada (hero)
+     6. Componentes (botones, tarjetas, pasos), aviso sin conexión y Mi huerto
+     7. Multimedia (video y galería)
+     8. Formularios y mensajes
+     9. Pie de página
+    10. Panel de administración
+    11. Diseño responsivo (tableta y celular)
+   ========================================================================== */
+
+
+/* 1. VARIABLES ------------------------------------------------------------ */
+:root {
+  /* Paleta principal */
+  --verde: #2f7d4f;
+  --oscuro: #173d2a;
+  --acento: #f2a541;
+
+  /* Fondos y textos */
+  --crema: #fbf7ee;
+  --crema-oscuro: #f1ecdf;
+  --blanco: #ffffff;
+  --texto: #26332b;
+  --texto-suave: #4b5b52;
+  --tinta: #222222;
+
+  /* Tonos verdes claros (menú y pie) */
+  --menta: #e7f3ea;
+  --menta-oscuro: #cfe3d6;
+
+  /* Bordes */
+  --borde: #cfd8d2;
+  --borde-suave: #e3e8e5;
+
+  /* Mensajes */
+  --ok-fondo: #e3f5e8;
+  --ok-texto: #14532d;
+  --error-fondo: #fde8e8;
+  --error-texto: #7f1d1d;
+
+  /* Medidas */
+  --radio: 16px;
+  --radio-chico: 10px;
+  --sombra: 0 4px 14px rgb(0 0 0 / 0.07);
+  --ancho-max: 1100px;
+}
+
+
+/* 2. BASE Y TIPOGRAFÍA ---------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px; /* evita que el menú fijo tape los títulos */
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--texto);
+  background: var(--crema);
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+p {
+  margin: 0.6rem 0;
+}
+
+/* Líneas de texto de longitud cómoda para leer */
+section p {
+  max-width: 70ch;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: 1.9rem;
+  line-height: 1.25;
+  color: var(--oscuro);
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+  line-height: 1.3;
+  margin-bottom: 0.3rem;
+}
+
+/* Foco visible para quien navega con teclado */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 3px;
+}
+
+/* Enlace para saltar el menú (accesibilidad) */
+.saltar {
+  position: absolute;
+  left: -999px;
+  top: 0.5rem;
+  z-index: 20;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radio-chico);
+  background: var(--blanco);
+  color: var(--oscuro);
+}
+
+.saltar:focus {
+  left: 1rem;
+}
+
+
+/* 3. ESTRUCTURA GENERAL --------------------------------------------------- */
+.contenedor {
+  width: min(var(--ancho-max), 92%);
+  margin: auto;
+}
+
+.angosto {
+  width: min(620px, 92%);
+}
+
+section {
+  padding: 3.5rem 0;
+}
+
+section.claro {
+  background: var(--crema-oscuro);
+}
+
+/* Dos columnas (se apilan en celular) */
+.dos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+
+/* 4. ENCABEZADO Y MENÚ ---------------------------------------------------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--oscuro);
+}
+
+.barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 0;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--blanco);
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.logo-icono {
+  width: 34px;
+  height: 34px;
+}
+
+#nav ul {
+  display: flex;
+  gap: 1.2rem;
+  padding: 0;
+  list-style: none;
+}
+
+#nav a {
+  color: var(--menta);
+  text-decoration: none;
+}
+
+#nav a:hover {
+  color: var(--acento);
+}
+
+/* Botón del menú: solo se ve en tableta y celular */
+#menu {
+  display: none;
+  background: none;
+  border: 0;
+  color: var(--blanco);
+  font-size: 1.7rem;
+  cursor: pointer;
+}
+
+
+/* 5. PORTADA (HERO) ------------------------------------------------------- */
+.hero {
+  padding: 4rem 0;
+  color: var(--blanco);
+  background: linear-gradient(135deg, var(--oscuro), var(--verde));
+}
+
+.hero .contenedor {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+
+/* 6. COMPONENTES ---------------------------------------------------------- */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--acento);
+  color: var(--tinta);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  filter: brightness(1.08);
+}
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.tarjeta {
+  padding: 1.2rem;
+  border-radius: var(--radio);
+  background: var(--blanco);
+  box-shadow: var(--sombra);
+}
+
+.numero {
+  display: inline-grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin-bottom: 0.5rem;
+  border-radius: 50%;
+  background: var(--verde);
+  color: var(--blanco);
+  font-weight: 700;
+}
+
+.precio {
+  margin-top: 1rem;
+  font-size: 1.15rem;
+}
+
+
+/* 6b. AVISO SIN CONEXIÓN -------------------------------------------------- */
+.aviso-red {
+  padding: 0.6rem 4%;
+  background: var(--acento);
+  color: var(--tinta);
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+.btn-claro {
+  background: var(--menta);
+  color: var(--oscuro);
+}
+
+
+/* 6c. MI HUERTO (apartado innovador) -------------------------------------- */
+.tareas-hoy:not(:empty) {
+  margin: 1rem 0;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radio-chico);
+  font-weight: 600;
+}
+
+.tareas-hoy.hay {
+  background: #fff3dc;
+  color: #6b4400;
+}
+
+.tareas-hoy.libre {
+  background: var(--ok-fondo);
+  color: var(--ok-texto);
+}
+
+.huerto-form,
+.huerto-diag {
+  margin: 1.2rem 0;
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.9rem;
+}
+
+.plantas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  align-items: start;
+  margin: 1.2rem 0;
+}
+
+.planta-cab {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.planta h4 {
+  font-size: 1.15rem;
+  line-height: 1.3;
+  color: var(--oscuro);
+}
+
+.planta-meta {
+  margin: 0.3rem 0;
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+}
+
+.planta-riego {
+  margin: 0.4rem 0;
+  font-weight: 700;
+  color: var(--oscuro);
+}
+
+.planta-meta.urgente,
+.planta-riego.urgente {
+  color: #8a4b00;
+}
+
+.planta-consejo {
+  font-size: 0.92rem;
+  color: var(--texto-suave);
+}
+
+.chip {
+  flex: none;
+  padding: 0.1rem 0.7rem;
+  border-radius: 999px;
+  background: var(--menta);
+  color: var(--oscuro);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.etapa-lista .chip {
+  background: var(--acento);
+  color: var(--tinta);
+}
+
+.progreso {
+  height: 10px;
+  margin: 0.5rem 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--borde-suave);
+}
+
+.progreso-relleno {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--verde);
+}
+
+.planta-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.btn-chico {
+  padding: 0.45rem 1rem;
+  font-size: 0.9rem;
+}
+
+.huerto-cal {
+  margin: 1.2rem 0;
+}
+
+.diag-res {
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-chico);
+  background: var(--crema);
+}
+
+.diag-res h4 {
+  color: var(--oscuro);
+}
+
+.diag-res h5 {
+  margin: 0.8rem 0 0.2rem;
+  font-size: 0.95rem;
+  color: var(--oscuro);
+}
+
+.diag-res ul,
+.diag-res ol {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.94rem;
+}
+
+.diag-res li {
+  margin: 0.25rem 0;
+}
+
+.diag-pista {
+  margin: 0.6rem 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radio-chico);
+  background: #fff3dc;
+  color: #6b4400;
+  font-weight: 600;
+}
+
+#pendientes:not(:empty) {
+  padding: 0.8rem 1rem;
+  border-radius: var(--radio-chico);
+  background: #fff3dc;
+  color: #6b4400;
+}
+
+
+/* 7. MULTIMEDIA ----------------------------------------------------------- */
+.video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radio);
+  background: #000;
+}
+
+.leyenda {
+  margin-top: 0.6rem;
+  font-size: 0.92rem;
+  color: var(--texto-suave);
+}
+
+/* Galería: 3 columnas en escritorio, 2 en tableta, 1 en celular */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.foto {
+  overflow: hidden;
+  border-radius: var(--radio);
+  background: var(--blanco);
+  box-shadow: var(--sombra);
+}
+
+.foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.foto figcaption {
+  padding: 0.9rem 1rem 1rem;
+}
+
+.foto strong {
+  display: block;
+  color: var(--oscuro);
+}
+
+.foto span {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--texto-suave);
+}
+
+
+/* 8. FORMULARIOS Y MENSAJES ----------------------------------------------- */
+form {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.5rem;
+  border-radius: var(--radio);
+  background: var(--blanco);
+  box-shadow: var(--sombra);
+}
+
+label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-chico);
+  font: inherit;
+}
+
+.ok,
+.error {
+  padding: 0.8rem 1rem;
+  border-radius: var(--radio-chico);
+}
+
+.ok {
+  background: var(--ok-fondo);
+  color: var(--ok-texto);
+}
+
+.error {
+  background: var(--error-fondo);
+  color: var(--error-texto);
+}
+
+
+/* 9. PIE DE PÁGINA -------------------------------------------------------- */
+footer {
+  padding: 2rem 0;
+  background: var(--oscuro);
+  color: var(--menta-oscuro);
+  text-align: center;
+}
+
+footer p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.redes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.2rem;
+}
+
+.redes a {
+  color: var(--blanco);
+}
+
+
+/* 10. PANEL DE ADMINISTRACIÓN --------------------------------------------- */
+.admin {
+  padding: 2rem 0;
+}
+
+.admin h1 {
+  color: var(--oscuro);
+}
+
+.admin-clave {
+  grid-template-columns: 1fr auto;
+  margin: 1rem 0;
+}
+
+.tabla {
+  overflow-x: auto;
+}
+
+.admin-limpieza {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.8rem 0;
+}
+
+.btn-peligro,
+.btn-borrar {
+  background: var(--error-fondo);
+  color: var(--error-texto);
+}
+
+.btn-borrar {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--error-texto);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  min-width: 780px;
+  border-collapse: collapse;
+  background: var(--blanco);
+}
+
+th,
+td {
+  padding: 0.6rem;
+  border-bottom: 1px solid var(--borde-suave);
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+
+/* 11. DISEÑO RESPONSIVO ---------------------------------------------------- */
+
+/* Tableta y pantallas medianas: el menú pasa a botón hamburguesa */
+@media (max-width: 900px) {
+  #menu {
+    display: block;
+  }
+
+  #nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 1rem 4%;
+    background: var(--oscuro);
+  }
+
+  #nav.abierto {
+    display: block;
+  }
+
+  #nav ul {
+    flex-direction: column;
+  }
+}
+
+/* Celular: las columnas se apilan */
+@media (max-width: 700px) {
+  .hero .contenedor,
+  .dos {
+    grid-template-columns: 1fr;
+  }
+
+  .hero svg {
+    max-width: 240px;
+    margin: auto;
+  }
+}
+
+/* Celulares pequeños: espacios y títulos más compactos */
+@media (max-width: 480px) {
+  section {
+    padding: 2.5rem 0;
+  }
+
+  .hero {
+    padding: 2.5rem 0;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  form {
+    padding: 1rem;
+  }
+
+  .admin-clave {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Luz de la ventana */
+.luz-barras { display: grid; gap: 0.35rem; margin: 0.6rem 0 1rem; }
+.luz-fila { display: grid; grid-template-columns: 3.2rem 1fr 3.4rem; align-items: center; gap: 0.5rem; font-size: 0.9rem; }
+.luz-fila.sel { font-weight: 700; color: var(--oscuro); }
+.luz-pista { background: var(--crema-oscuro); border-radius: 99px; height: 0.8rem; overflow: hidden; }
+.luz-pista i { display: block; height: 100%; background: var(--acento); border-radius: 99px; }
+.luz-fila.sel .luz-pista i { background: var(--verde); }
+.luz-meses { display: flex; align-items: flex-end; gap: 4px; height: 90px; margin: 0.6rem 0 0.2rem; }
+.luz-meses div { flex: 1; background: var(--acento); border-radius: 4px 4px 0 0; }
+.luz-etq { display: flex; gap: 4px; font-size: 0.7rem; color: var(--texto-suave); }
+.luz-etq span { flex: 1; text-align: center; }
+
+/* Avisos push */
+.avisos { background: #fff; border: 1px solid var(--crema-oscuro); border-radius: 14px; padding: 1rem 1.2rem; margin: 1.2rem 0; }
+.avisos h3 { margin-top: 0; }
+.avisos label { display: block; margin: 0.6rem 0; }
+.avisos .error { color: #a33; font-weight: 600; }
+.aviso-pedido { margin-top: 0.6rem; }
+
+/* Admin: avisos push */
+.admin-push { background: #fff; border-radius: 14px; padding: 1rem 1.2rem; margin: 1.5rem 0; }
+.admin-push h2 { margin: 0 0 0.3rem; }
+.admin-push form { display: grid; gap: 0.6rem; max-width: 560px; margin-top: 0.8rem; }
+.admin-push input { padding: 0.7rem 0.9rem; border: 1px solid #d9d4c7; border-radius: 10px; font: inherit; }

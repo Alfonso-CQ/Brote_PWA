@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Administración – Brote</title>
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+<main class="contenedor admin">
+  <h1>Pedidos de Brote</h1>
+
+  <form id="f-clave" class="admin-clave">
+    <input type="password" id="clave" placeholder="Clave de administrador" aria-label="Clave de administrador" required>
+    <button class="btn" type="submit">Entrar</button>
+  </form>
+
+  <div id="msg" role="status"></div>
+
+  <div id="limpieza" class="admin-limpieza" hidden>
+    <button type="button" class="btn btn-peligro" data-estado="Cancelado">Borrar todos los cancelados</button>
+    <button type="button" class="btn btn-peligro" data-estado="Entregado">Borrar todos los entregados</button>
+  </div>
+
+  <section id="panel-push" class="admin-push" hidden>
+    <h2>Notificaciones push</h2>
+    <p id="push-stats" role="status"></p>
+    <form id="f-difundir">
+      <input id="d-titulo" maxlength="60" placeholder="Título (ej. Nueva guía de albahaca)" aria-label="Título del aviso" required>
+      <input id="d-cuerpo" maxlength="200" placeholder="Mensaje" aria-label="Mensaje del aviso" required>
+      <button class="btn" type="submit">Enviar a todos los suscritos</button>
+    </form>
+  </section>
+
+  <div class="tabla">
+    <table id="tabla" hidden>
+      <thead>
+        <tr>
+          <th>Folio</th><th>Cliente</th><th>Correo</th><th>Envío</th>
+          <th>Kits</th><th>Total</th><th>Pago</th><th>Estado</th><th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</main>
+
+<script src="/js/admin.js"></script>
+</body>
+</html>

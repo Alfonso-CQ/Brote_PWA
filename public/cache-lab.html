@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laboratorio de caché – Brote</title>
+  <meta name="theme-color" content="#173d2a">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/css/cache-lab.css">
+</head>
+<body>
+<header>
+  <h1>🧪 Laboratorio de caché</h1>
+  <p>Practica los métodos de la <strong>API Cache</strong> con la PWA Brote. <a class="volver" href="/">← Volver a Brote</a></p>
+  <div class="estado">
+    <span id="e-red" class="chip">Red: …</span>
+    <span id="e-sw" class="chip">Service worker: …</span>
+    <span id="e-alm" class="chip">Almacenamiento: …</span>
+    <button id="instalar" class="btn" hidden>Instalar app</button>
+  </div>
+</header>
+
+<main>
+  <section id="estrategias">
+    <h2>1. Estrategias de caché</h2>
+    <p>Pide el archivo <code>/data/frases.json</code> con distintas estrategias. El service worker responde y
+      te dice de dónde salió la respuesta. Prueba cada una con la red encendida y luego apagada
+      (en DevTools → Network → Offline).</p>
+    <div class="fila">
+      <label>Estrategia
+        <select id="estrategia">
+          <option value="cache-first">Caché primero (cache-first)</option>
+          <option value="network-first">Red primero (network-first)</option>
+          <option value="stale-while-revalidate">Caché y actualizar (stale-while-revalidate)</option>
+          <option value="cache-only">Solo caché (cache-only)</option>
+          <option value="network-only">Solo red (network-only)</option>
+        </select>
+      </label>
+      <button id="pedir" class="btn" type="button">Pedir recurso</button>
+      <button id="limpiar-bitacora" class="btn btn-claro" type="button">Limpiar bitácora</button>
+    </div>
+    <ol id="bitacora" class="bitacora" reversed aria-live="polite"></ol>
+  </section>
+
+  <section id="explorador">
+    <h2>2. Explorador de cachés</h2>
+    <p>Muestra lo que hay guardado y permite usar los métodos uno por uno.</p>
+    <div class="fila">
+      <button id="actualizar" class="btn" type="button">Actualizar lista</button>
+      <button id="contar" class="btn btn-claro" type="button">Contar entradas (matchAll)</button>
+    </div>
+    <div id="lista"></div>
+    <pre id="detalle" class="detalle" hidden></pre>
+
+    <h3>Guardar contenido propio</h3>
+    <form id="f-nota" class="fila">
+      <label>Nombre de la nota <input id="n-nombre" required maxlength="30" placeholder="mi-nota"></label>
+      <label>Texto <input id="n-texto" required maxlength="120" placeholder="Lo que quieras guardar"></label>
+      <button class="btn" type="submit">Guardar con put()</button>
+    </form>
+    <form id="f-url" class="fila">
+      <label>Archivo del sitio <input id="u-url" required value="/icons/icon-512.png"></label>
+      <button class="btn" type="submit">Guardar con add()</button>
+    </form>
+    <form id="f-buscar" class="fila">
+      <label>Buscar en todos los cachés <input id="b-url" required value="/data/frases.json"></label>
+      <button class="btn btn-claro" type="submit">caches.match()</button>
+    </form>
+    <p id="msg" role="status"></p>
+  </section>
+
+  <section>
+    <h2>3. Prueba de modo sin conexión</h2>
+    <p>Apaga la red y recarga la página: la aplicación abre desde la caché que creó el service worker al instalarse
+      (<code>addAll</code>). La barra superior indica si estás sin conexión.</p>
+  </section>
+</main>
+<script src="/js/cache-lab.js"></script>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brote – Microhuerto para tu cocina</title>
+  <meta name="description" content="Kit de microhuerto con semillas, sustrato y maceta biodegradable. Compra en línea y recibe tus primeras hojas en semanas.">
+  <meta name="theme-color" content="#173d2a">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<!-- ENCABEZADO: logotipo, nombre y menú de navegación -->
+<header>
+  <div class="contenedor barra">
+    <a class="logo" href="#inicio">
+      <svg class="logo-icono" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <circle cx="20" cy="20" r="20" fill="#f2a541"/>
+        <path d="M20 31V19" stroke="#173d2a" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M20 22c-7 0-9.5-6-9.5-6s7.5-1.2 9.5 6z" fill="#173d2a"/>
+        <path d="M20 19c7 0 9.5-6 9.5-6s-7.5-1.2-9.5 6z" fill="#2f7d4f"/>
+      </svg>
+      <span>Brote</span>
+    </a>
+    <button id="menu" aria-label="Abrir menú" aria-controls="nav" aria-expanded="false">☰</button>
+    <nav id="nav" aria-label="Menú principal">
+      <ul>
+        <li><a href="#proyecto">Proyecto</a></li>
+        <li><a href="#producto">El kit</a></li>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#huerto">Mi huerto</a></li>
+        <li><a href="#luz">Mi ventana</a></li>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#comprar">Comprar</a></li>
+        <li><a href="#seguimiento">Mi pedido</a></li>
+        <li><a href="/cache-lab.html">Laboratorio de caché</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- AVISO DE CONEXIÓN: aparece solo cuando no hay Internet -->
+<div id="sin-conexion" class="aviso-red" role="status" hidden>
+  Estás sin conexión. La página y <strong>Mi huerto</strong> siguen funcionando; tus pedidos se guardan y se envían solos cuando vuelva Internet.
+</div>
+
+<main id="contenido">
+
+  <!-- INICIO -->
+  <section class="hero" id="inicio">
+    <div class="contenedor">
+      <div>
+        <h1>Cultiva tus propias hierbas, aunque no tengas jardín</h1>
+        <p>Brote es un kit listo para sembrar en tu cocina o ventana. Lo pides en línea y llega a tu casa con todo lo necesario.</p>
+        <p><a class="btn" href="#comprar">Pedir mi kit</a> <button id="instalar" class="btn" hidden>Instalar app</button></p>
+      </div>
+      <svg viewBox="0 0 200 200" role="img" aria-label="Ilustración de una maceta con brotes">
+        <circle cx="100" cy="100" r="90" fill="#ffffff22"/>
+        <path d="M60 122h80l-10 58H70z" fill="#b5651d"/>
+        <rect x="55" y="112" width="90" height="12" rx="4" fill="#c97a2b"/>
+        <path d="M100 112V70" stroke="#8fd19e" stroke-width="6" stroke-linecap="round"/>
+        <path d="M100 92c-30 0-40-25-40-25s30-5 40 25z" fill="#6fcf87"/>
+        <path d="M100 80c30 0 40-25 40-25s-30-5-40 25z" fill="#a5e6b3"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- PROYECTO -->
+  <section id="proyecto">
+    <div class="contenedor dos">
+      <div>
+        <h2>Nuestro proyecto</h2>
+        <p>Somos un equipo de estudiantes que quiere acercar el cultivo casero a la vida diaria en la ciudad. Muchas personas viven en departamentos sin espacio, así que diseñamos un kit compacto, biodegradable y fácil de usar.</p>
+        <p>Cada kit incluye una guía paso a paso para que la primera cosecha salga bien, sin experiencia previa.</p>
+      </div>
+      <div class="tarjeta">
+        <h3>Nuestra misión</h3>
+        <p>Que cocinar con ingredientes frescos y cultivados por ti sea algo sencillo, económico y sostenible.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EL KIT -->
+  <section id="producto" class="claro">
+    <div class="contenedor">
+      <h2>El kit Brote</h2>
+      <div class="tarjetas">
+        <div class="tarjeta"><h3>🪴 Maceta</h3><p>Fibra de coco biodegradable, se puede plantar directo en tierra.</p></div>
+        <div class="tarjeta"><h3>🌿 Semillas</h3><p>Albahaca, cilantro y hierbabuena.</p></div>
+        <div class="tarjeta"><h3>🟤 Sustrato</h3><p>Mezcla lista para sembrar, sin complicaciones.</p></div>
+        <div class="tarjeta"><h3>📖 Guía</h3><p>Instrucciones de siembra y riego paso a paso.</p></div>
+      </div>
+      <p class="precio">Precio por kit: <strong id="precio">$349.00</strong></p>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section id="como-funciona">
+    <div class="contenedor">
+      <h2>Cómo funciona</h2>
+      <div class="tarjetas">
+        <article class="tarjeta">
+          <span class="numero">1</span>
+          <h3>Pide tu kit</h3>
+          <p>Llena el formulario con tus datos y elige cómo quieres pagar.</p>
+        </article>
+        <article class="tarjeta">
+          <span class="numero">2</span>
+          <h3>Recíbelo en casa</h3>
+          <p>Te damos un folio para que consultes el estado de tu pedido.</p>
+        </article>
+        <article class="tarjeta">
+          <span class="numero">3</span>
+          <h3>Siembra y cosecha</h3>
+          <p>Sigue la guía paso a paso y en pocas semanas tendrás hierbas frescas.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MI HUERTO (apartado innovador): agenda de cuidado + diagnóstico; funciona sin Internet -->
+  <section id="huerto" class="claro">
+    <div class="contenedor">
+      <h2>Mi huerto: que ninguna planta se te muera</h2>
+      <p>Las plantas de quien empieza casi siempre fallan por lo mismo: se olvida regar, se riega de más o no se entiende qué le pasa a la planta. En <strong>Mi huerto</strong> registras lo que siembras y te decimos qué toca hacer hoy y cuándo cosechar. Si algo se ve mal, te ayudamos a encontrar la causa. Se guarda en tu dispositivo y <strong>funciona sin Internet</strong>.</p>
+
+      <div id="h-resumen" class="tareas-hoy" role="status" aria-live="polite"></div>
+
+      <form id="h-form" class="huerto-form">
+        <h3>Agregar una planta</h3>
+        <div class="fila">
+          <label>Hierba
+            <select id="h-hierba" name="hierba"></select>
+          </label>
+          <label>Fecha de siembra
+            <input id="h-fecha" name="siembra" type="date" required>
+          </label>
+          <label>Apodo (opcional)
+            <input name="apodo" maxlength="24" placeholder="Ej. La de la ventana" autocomplete="off">
+          </label>
+        </div>
+        <button class="btn" type="submit">Agregar a mi huerto</button>
+        <div id="h-msg" role="status"></div>
+      </form>
+
+      <div id="avisos" class="avisos">
+        <h3>🔔 Avisos en tu celular</h3>
+        <p id="avisos-texto" role="status" aria-live="polite"></p>
+        <label>Hora del aviso de riego
+          <input id="avisos-hora" type="time" value="08:00">
+        </label>
+        <button id="avisos-activar" class="btn" type="button">Activar avisos</button>
+        <button id="avisos-desactivar" class="btn btn-claro" type="button" hidden>Desactivar avisos</button>
+      </div>
+
+      <div id="h-plantas" class="plantas"></div>
+
+      <div id="h-calendario" class="huerto-cal" hidden>
+        <button id="h-ics" class="btn btn-claro" type="button">📅 Recordatorios de riego en mi calendario</button>
+        <p class="leyenda">Descarga un archivo que tu calendario (Google, Apple, Outlook) importa y te avisa cada día de riego a las 8:00, <strong>aunque la app esté cerrada</strong>. Si quitas una planta, borra también su evento del calendario.</p>
+      </div>
+
+      <form id="h-diag" class="huerto-diag" novalidate>
+        <h3>🩺 Mi planta se ve mal</h3>
+        <p>Elige qué le pasa y te mostramos las causas más probables y qué hacer. Si eliges una planta de tu huerto, también revisamos tu registro de riego.</p>
+        <div class="fila">
+          <label>Planta
+            <select id="d-planta"></select>
+          </label>
+          <label>¿Qué le pasa?
+            <select id="d-sintoma"></select>
+          </label>
+        </div>
+        <div id="d-res" role="status" aria-live="polite"></div>
+      </form>
+
+      <p class="leyenda">Los tiempos son aproximados y cambian con la luz, la temperatura y el tamaño de la maceta. Como regla general: antes de regar, mete un dedo 2 cm en el sustrato; si aún está húmedo, espera un día.</p>
+    </div>
+  </section>
+
+  <!-- LUZ: calcula las horas de sol directo de una ventana (sin Internet) -->
+  <section id="luz">
+    <div class="contenedor">
+      <h2>¿Le da el sol a mi ventana?</h2>
+      <p>La luz es la razón por la que muchas hierbas crecen largas, pálidas y débiles. Elige tu ciudad y hacia dónde mira tu ventana: calculamos cuántas horas de sol directo recibe, mes por mes, y qué hierbas están a gusto ahí. <strong>Funciona sin Internet</strong>, antes o después de comprar el kit.</p>
+      <form id="l-form" class="huerto-form" novalidate>
+        <div class="fila">
+          <label>Ciudad <select id="l-ciudad"></select></label>
+          <label>¿Hacia dónde mira la ventana? <select id="l-dir"></select></label>
+          <label>¿Qué hay enfrente? <select id="l-obs">
+            <option value="8">Nada: cielo abierto</option>
+            <option value="25">Edificios o casas cercanas</option>
+            <option value="40">Muy sombreado (árboles, patio angosto)</option>
+          </select></label>
+        </div>
+        <button id="l-gps" class="btn btn-claro" type="button">📍 Usar mi ubicación</button>
+        <p class="leyenda">Para saber hacia dónde mira tu ventana, párate frente a ella y abre la brújula de tu celular.</p>
+        <div id="l-res" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section id="video">
+    <div class="contenedor">
+      <h2>Míralo en acción</h2>
+      <video class="video" controls playsinline preload="metadata" aria-describedby="video-descripcion">
+        <source src="/video/brote.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este video.
+      </video>
+      <p class="leyenda" id="video-descripcion">Video: plántulas jóvenes creciendo en una charola de siembra, un adelanto de lo que verás en tu propio huerto.</p>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section id="galeria" class="claro">
+    <div class="contenedor">
+      <h2>Galería</h2>
+      <div class="galeria">
+
+        <figure class="foto">
+          <img src="/img/kit-completo.png" width="1254" height="1254" loading="lazy" decoding="async"
+               alt="Caja del Kit Brote junto a una maceta de barro, una bolsa de sustrato, un sobre de semillas y la guía de cultivo sobre una mesa de madera">
+          <figcaption>
+            <strong>El kit completo</strong>
+            <span>Maceta, sustrato, semillas y guía de cultivo en una sola caja.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="foto">
+          <img src="/img/contenido.jpg" width="678" height="452" loading="lazy" decoding="async"
+               alt="Maceta biodegradable con una planta de flores blancas, junto a una caja de cartón, un disco de sustrato y un sobre de semillas">
+          <figcaption>
+            <strong>Materiales biodegradables</strong>
+            <span>Maceta de fibra, sustrato comprimido y sobre de semillas.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="foto">
+          <img src="/img/sembrando.jpg" width="1500" height="1475" loading="lazy" decoding="async"
+               alt="Manos con guantes colocando una plántula en sustrato de fibra de coco">
+          <figcaption>
+            <strong>Sembrando</strong>
+            <span>Sembrar es sencillo: se coloca en el sustrato y se presiona con suavidad.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="foto">
+          <img src="/img/brotes.jpg" width="579" height="530" loading="lazy" decoding="async"
+               alt="Dos plántulas pequeñas de hojas redondas creciendo en sustrato de fibra de coco">
+          <figcaption>
+            <strong>Primeros brotes</strong>
+            <span>Con riego y luz, aparecen las primeras hojas.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="foto">
+          <img src="/img/planta.png" width="1145" height="1374" loading="lazy" decoding="async"
+               alt="Maceta de barro colgante con albahaca, tomillo, romero y otras hierbas junto a una ventana">
+          <figcaption>
+            <strong>Hierbas en la ventana</strong>
+            <span>Un rincón con luz basta para tener hierbas frescas en casa.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="foto">
+          <img src="/img/cocinando.png" width="1448" height="1086" loading="lazy" decoding="async"
+               alt="Plato con albahaca, romero, tomillo y otras hierbas frescas picadas, acompañadas de rodajas de limón">
+          <figcaption>
+            <strong>Listas para cocinar</strong>
+            <span>Hierbas frescas para dar sabor a tus platillos.</span>
+          </figcaption>
+        </figure>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PEDIDO -->
+  <section id="comprar">
+    <div class="contenedor angosto">
+      <h2>Haz tu pedido</h2>
+      <form id="form-pedido">
+        <label>Nombre completo <input name="nombre" required minlength="3" autocomplete="name"></label>
+        <label>Correo <input name="correo" type="email" required autocomplete="email"></label>
+        <label>Teléfono (opcional) <input name="telefono" type="tel" autocomplete="tel"></label>
+        <label>Dirección de envío <textarea name="direccion" rows="3" required minlength="10" autocomplete="street-address"></textarea></label>
+        <label>Cantidad de kits <input id="cantidad" name="cantidad" type="number" min="1" max="10" value="1" required></label>
+        <label>Forma de pago
+          <select name="pago" required>
+            <option value="Transferencia">Transferencia bancaria</option>
+            <option value="Contra entrega">Pago contra entrega</option>
+          </select>
+        </label>
+        <p class="precio">Total: <strong id="total">$349.00</strong></p>
+        <button class="btn" type="submit">Confirmar pedido</button>
+        <div id="resultado" role="status"></div>
+        <div id="pendientes" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- SEGUIMIENTO -->
+  <section id="seguimiento" class="claro">
+    <div class="contenedor angosto">
+      <h2>Consulta tu pedido</h2>
+      <form id="form-seg">
+        <label>Folio <input name="folio" placeholder="BR-1A2B3C" required></label>
+        <label>Correo con el que pediste <input name="correo" type="email" required></label>
+        <button class="btn" type="submit">Consultar</button>
+        <div id="estado" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- PIE DE PÁGINA: redes sociales y derechos reservados -->
+<footer>
+  <div class="contenedor">
+    <nav class="redes" aria-label="Redes sociales">
+      <a href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://tiktok.com/" target="_blank" rel="noopener">TikTok</a>
+    </nav>
+    <p>Proyecto académico. Producto en fase de prototipo; las imágenes de la galería son ilustrativas.</p>
+    <p>© 2026 Brote. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<script src="/js/app.js"></script>
+<script src="/js/huerto.js"></script>
+<script src="/js/luz.js"></script>
+<script src="/js/push.js"></script>
+</body>
+</html>
